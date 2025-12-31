@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year - Robotics AI Theme</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial, Helvetica, sans-serif;
+  overflow:hidden;
+  background:#000;
+}
+
+/* ===== TECH AI BACKGROUND ===== */
+.space{
+  width:100%;
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#001a33,#000000,#001a33);
+}
+
+/* GRID EFFECT */
+.space::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background: repeating-linear-gradient(
+      transparent 0px,
+      transparent 18px,
+      rgba(0,255,255,0.15) 20px
+  ),
+  repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 18px,
+      rgba(0,255,255,0.15) 20px
+  );
+  animation: moveGrid 10s linear infinite;
+}
+@keyframes moveGrid{
+  from{transform:translate(-50px,-50px);}
+  to{transform:translate(0,0);}
+}
+
+/* AI LIGHT */
+.glow{
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle, rgba(0,255,255,0.6), transparent);
+  filter:blur(50px);
+  animation: floatGlow 6s infinite alternate ease-in-out;
+}
+.glow.second{
+  left:70%;
+  top:20%;
+  background:radial-gradient(circle, rgba(255,0,255,0.6), transparent);
+}
+@keyframes floatGlow{
+  from{transform:translateY(0);}
+  to{transform:translateY(40px);}
+}
+
+/* TITLE */
+.title{
+  position:absolute;
+  top:5%;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-size:60px;
+  font-weight:900;
+  text-shadow:0 0 20px cyan, 0 0 40px magenta;
+  animation: glow 3s infinite;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 15px cyan;}
+  50%{text-shadow:0 0 45px magenta;}
+  100%{text-shadow:0 0 15px cyan;}
+}
+
+/* SCHOOL BOX */
+.school-box{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  padding:25px 40px;
+  border-radius:20px;
+  border:4px solid white;
+  box-shadow:0 0 40px cyan,0 0 80px blue;
+  animation:pulse 3s infinite ease-in-out;
+  background:rgba(0,0,0,0.6);
+}
+.school-box h4{
+  color:white;
+  font-size:26px;
+}
+
+.school-box h2{
+  color:yellow;
+  font-size:34px;
+  margin-top:8px;
+  text-shadow:0 0 15px yellow,0 0 35px orange;
+}
+
+.school-box h6{
+  color:lime;
+  font-size:18px;
+  margin-top:8px;
+}
+
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.1);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* ROBOT */
+.robot{
+  position:absolute;
+  bottom:70px;
+  left:10%;
+  font-size:70px;
+  animation: robotMove 8s linear infinite;
+}
+@keyframes robotMove{
+  0%{left:10%;}
+  50%{left:75%;}
+  100%{left:10%;}
+}
+
+/* STUDENTS */
+.students{
+  position:absolute;
+  bottom:60px;
+  width:100%;
+  display:flex;
+  gap:70px;
+  justify-content:center;
+}
+.student{
+  font-size:55px;
+  animation: bounce 1.5s infinite alternate ease-in-out;
+}
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-25px);}
+}
+
+/* SHINING WISH TEXT */
+.shine{
+  position:absolute;
+  bottom:10px;
+  width:100%;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  color:white;
+  text-shadow:0 0 20px cyan,0 0 40px yellow;
+  animation: shine 2s infinite alternate;
+}
+@keyframes shine{
+  from{opacity:0.4;}
+  to{opacity:1;}
+}
+
+/* ===== CODE PANEL LEFT ===== */
+.code-box{
+  position:absolute;
+  top:18%;
+  left:3%;
+  width:400px;
+  padding:10px;
+  color:#00ffaa;
+  font-family:consolas;
+  background:rgba(0,0,0,0.5);
+  border:2px solid cyan;
+  box-shadow:0 0 20px cyan;
+  animation: glowbox 3s infinite alternate;
+}
+@keyframes glowbox{
+  from{box-shadow:0 0 10px cyan;}
+  to{box-shadow:0 0 40px cyan;}
+}
+
+/* ===== RIGHT OVAL ADMISSION PANEL ===== */
+.admission-box{
+  position:absolute;
+  top:18%;
+  right:3%;
+  width:420px;
+  padding:20px;
+  text-align:center;
+  color:white;
+  border-radius:50px;
+  background:rgba(0,0,0,0.6);
+  border:3px solid yellow;
+  box-shadow:0 0 40px yellow,0 0 80px orange;
+  animation: ovalGlow 3s infinite alternate;
+}
+@keyframes ovalGlow{
+  from{box-shadow:0 0 20px yellow;}
+  to{box-shadow:0 0 60px orange;}
+}
+
+.admission-box h3{
+  color:#00ffff;
+}
+
+.admission-box h4{
+  color:yellow;
+}
+
+.admission-box h5{
+  color:#00ff6a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="space">
+
+<div class="glow"></div>
+<div class="glow second"></div>
+
+<h1 class="title">🤖 HAPPY NEW YEAR 2026 🎉</h1>
+
+<div class="school-box">
+  <h4>P.V.KRISHNA RAO MEMORIAL</h4>
+  <h2>KUMAR CBSE SCHOOL</h2>
+  <h6>Kuthuru • Nuzvid(M) • Eluru Dt</h6>
+</div>
+
+<!-- LEFT CODE BOX -->
+<div class="code-box">
+  <b>// COMPUTER • AI • ROBOTICS • PROGRAMMING</b><br><br>
+  print("Hello World - Happy New Year")<br>
+  System.out.println("Welcome 2026 - Java");<br>
+  cout << "Robotics Power";<br>
+  Algorithm = Learning + Innovation;<br>
+  AI_Model = Future;
+</div>
+
+<!-- ⭐ RIGHT SIDE ADMISSIONS PANEL ⭐ -->
+<div class="admission-box">
+  <h3>SENIOR SECONDARY SCHOOL</h3>
+  <h4>AFFILIATED TO CBSE - 130617</h4>
+  <h4>NURSERY TO GRADE 12</h4>
+  <br>
+  <h2>PLUS – 1</h2>
+  <h3>2026 - 27 Academic Year</h3>
+  <h4>Admissions Open...</h4>
+  <h4>MPC • BIPC With IIT-Mains & NEET Coaching</h4>
+  <h4>LIMITED ADMISSIONS</h4>
+  <h5>Experienced & Committed Staff</h5>
+</div>
+
+<div class="robot">🤖</div>
+
+<div class="students">
+  <div class="student">🧑‍🎓</div>
+  <div class="student">👨‍🎓</div>
+  <div class="student">🧑‍🎓</div>
+  <div class="student">👩‍🎓</div>
+</div>
+
+<div class="shine">
+🚀 A New Year of Learning, Innovation, Computers, Robotics & AI Excellence ✨ |
+🤖 Wishing From Robotics & Computer Department 💻
+</div>
+
+</div>
+
+</body>
+</html>
